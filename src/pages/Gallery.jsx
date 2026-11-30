@@ -6,14 +6,14 @@ import { PageHero, Reveal } from '../components/ui'
 
 const CATEGORIES = ['All', ...new Set(GALLERY_ITEMS.map((g) => g.category))]
 
-function Tile({ item, className = '' }) {
+function Tile({ item, className = '', contain = false }) {
   if (item.src) {
     return (
       <img
         src={item.src}
         alt={item.label}
         loading="lazy"
-        className={`bg-slate-200 object-cover ${className}`}
+        className={`bg-slate-200 ${contain ? 'object-contain' : `object-cover ${item.pos || ''}`} ${className}`}
         onError={(e) => (e.currentTarget.style.opacity = 0)}
       />
     )
@@ -70,7 +70,7 @@ export default function Gallery() {
               <button
                 type="button"
                 onClick={() => setActive(i)}
-                className="group relative block aspect-square w-full overflow-hidden rounded-2xl"
+                className="group relative block aspect-[3/2] w-full overflow-hidden rounded-2xl"
                 aria-label={`Open ${item.label}`}
               >
                 <Tile item={item} className="h-full w-full transition-transform duration-500 group-hover:scale-110" />
@@ -100,7 +100,7 @@ export default function Gallery() {
             <Icon name="left" className="h-7 w-7" />
           </button>
           <figure className="w-full max-w-3xl" onClick={(e) => e.stopPropagation()}>
-            <Tile item={current} className="aspect-[4/3] w-full rounded-2xl" />
+            <Tile item={current} contain className="max-h-[78vh] w-full rounded-2xl" />
             <figcaption className="mt-3 text-center text-white">
               {current.label} <span className="text-white/60">({active + 1}/{items.length})</span>
             </figcaption>

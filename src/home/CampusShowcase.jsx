@@ -81,7 +81,7 @@ export function VideoTour() {
       <div className="pointer-events-none absolute -left-24 top-10 h-80 w-80 rounded-full bg-amber-400/10 blur-3xl" />
       <div className="pointer-events-none absolute -right-24 bottom-0 h-96 w-96 rounded-full bg-sky-400/10 blur-3xl" />
       <div className="relative mx-auto max-w-6xl px-4">
-        <SectionTitle light title="Take a virtual tour" text={`See our campus and classrooms at ${site.name} in under a minute.`} />
+        <SectionTitle light title="Take a virtual tour" text={`See our campus and classrooms at ${site.name} in about a minute.`} />
         <Reveal>
           <div className="relative mx-auto overflow-hidden rounded-3xl border border-white/15 bg-black shadow-2xl shadow-black/40 ring-4 ring-amber-400/20">
             <video

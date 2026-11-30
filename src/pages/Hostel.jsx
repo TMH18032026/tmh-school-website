@@ -139,10 +139,10 @@ export default function Hostel() {
         <CardGrid items={PARENT_COMMUNICATION} cols={4} dark />
       </Block>
 
-      <Block id="gallery" title="Hostel photo gallery" text="A look at rooms, mess, celebrations and everyday hostel life.">
+      <Block id="gallery" title="Photo gallery" text="A look at our campus, classrooms and the people who run the school.">
         <div className="text-center">
           <Link to="/gallery" className="inline-flex items-center gap-2 rounded-md bg-blue-900 px-6 py-3 font-semibold text-white transition-all duration-300 hover:-translate-y-0.5 hover:bg-blue-800">
-            View hostel photos <Icon name="arrow" className="h-5 w-5" />
+            View photo gallery <Icon name="arrow" className="h-5 w-5" />
           </Link>
         </div>
       </Block>

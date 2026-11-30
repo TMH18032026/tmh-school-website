@@ -1,5 +1,6 @@
 import { images } from '../config/images'
 import { site } from '../config/siteConfig'
+import { asset } from '../config/asset'
 
 // All page content lives here. Edit text, numbers and lists in one place.
 // `icon` names come from src/components/Icon.jsx.
@@ -64,31 +65,43 @@ export const FACILITY_DETAILS = [
   { icon: 'heart', name: 'First aid & care', text: 'Basic medical help and trained staff to look after children when they need it.' },
 ]
 
-const GALLERY_ITEMS_BASE = [
-  { label: 'School building', category: 'School Campus', tone: 'from-blue-800 to-blue-950' },
-  { label: 'Playground view', category: 'School Campus', tone: 'from-lime-500 to-green-700' },
-  { label: 'Smart class', category: 'Classroom Activities', tone: 'from-sky-600 to-blue-800' },
-  { label: 'Group study', category: 'Classroom Activities', tone: 'from-indigo-500 to-indigo-800' },
-  { label: 'Science lab', category: 'Laboratory', tone: 'from-teal-500 to-teal-800' },
-  { label: 'Computer lab', category: 'Laboratory', tone: 'from-cyan-500 to-cyan-800' },
-  { label: 'Library hour', category: 'Library', tone: 'from-violet-500 to-violet-800' },
-  { label: 'Sports Day', category: 'Sports Activities', tone: 'from-amber-400 to-amber-600' },
-  { label: 'Football', category: 'Sports Activities', tone: 'from-lime-500 to-green-700' },
-  { label: 'Music & Dance', category: 'Cultural Activities', tone: 'from-fuchsia-500 to-purple-800' },
-  { label: 'Art & Craft', category: 'Cultural Activities', tone: 'from-rose-400 to-rose-700' },
-  { label: 'Annual Function', category: 'Annual Function', tone: 'from-blue-800 to-blue-950' },
-  { label: 'Independence Day', category: 'Independence Day', tone: 'from-orange-500 to-green-700' },
-  { label: 'Republic Day', category: 'Republic Day', tone: 'from-orange-400 to-emerald-700' },
-  { label: 'Educational tour', category: 'Educational Tours', tone: 'from-emerald-500 to-emerald-800' },
-  { label: 'Hostel life', category: 'Hostel Life', tone: 'from-slate-500 to-slate-800' },
-  { label: 'Hostel room', category: 'Hostel Rooms', tone: 'from-sky-500 to-sky-800' },
-  { label: 'Hostel mess', category: 'Hostel Mess', tone: 'from-amber-500 to-orange-700' },
-  { label: 'Hostel celebration', category: 'Hostel Celebrations', tone: 'from-pink-500 to-rose-700' },
-  { label: 'School bus', category: 'School Bus & Transport', tone: 'from-yellow-400 to-amber-600' },
+// Gallery page: real photos only. To add more, put the file in public/ and add a line here.
+const P = (src, label, category, pos = '') => ({ src: asset(src), label, category, pos, tone: 'from-blue-800 to-blue-950' })
+export const GALLERY_ITEMS = [
+  P('/school/school-1.jpg', 'School entrance', 'School Campus'),
+  P('/school/school-2.jpg', 'Campus lane', 'School Campus'),
+  P('/school/school-3.jpg', 'School building', 'School Campus'),
+  P('/school/class-1.jpg', 'Lesson in progress', 'Classroom Activities'),
+  P('/school/class-2.jpg', 'Learning together', 'Classroom Activities'),
+  P('/school/class-3.jpg', 'Interactive teaching', 'Classroom Activities'),
+  P('/school/class-4.jpg', 'Focused students', 'Classroom Activities'),
+  P('/school/class-5.jpg', 'Learning for life', 'Classroom Activities'),
+  P('/gallery/inauguration-ribbon.jpg', 'Ribbon cutting at the school gate', 'Inauguration Ceremony'),
+  P('/gallery/inauguration-lamp.jpg', 'Lighting the lamp', 'Inauguration Ceremony'),
+  P('/gallery/inauguration-speech.jpg', 'Address at the inauguration', 'Inauguration Ceremony'),
+  P('/gallery/inauguration-stage.jpg', 'The inauguration stage', 'Inauguration Ceremony'),
+  P('/gallery/inauguration-audience.jpg', 'Parents and students at the ceremony', 'Inauguration Ceremony'),
+  P('/gallery/independence-day-1.jpg', 'Independence Day celebration', 'Independence Day'),
+  P('/gallery/independence-day-2.jpg', 'Our team at the Independence Day stage', 'Independence Day'),
+  P('/gallery/independence-day-3.jpg', 'Celebrating Independence Day', 'Independence Day'),
+  P('/gallery/independence-day-4.jpg', 'Guests on stage, Independence Day', 'Independence Day'),
+  P('/gallery/morning-prayer-1.jpg', 'Morning prayer', 'Morning Prayer'),
+  P('/gallery/morning-prayer-2.jpg', 'Prayer with teachers and students', 'Morning Prayer'),
+  P('/gallery/certificate-1.jpg', 'Student leadership certificate 1', 'Certificates'),
+  P('/gallery/certificate-2.jpg', 'Student leadership certificate 2', 'Certificates'),
+  P('/gallery/certificate-3.jpg', 'Student leadership certificate 3', 'Certificates'),
+  P('/gallery/certificate-4.jpg', 'Student leadership certificate 4', 'Certificates'),
+  P('/team/digvijay-kumar.jpg', 'Digvijay Kumar, Managing Director', 'Our Leadership', 'object-top'),
+  P('/team/shubham-kumar.jpg', 'Shubham Kumar, Managing Director', 'Our Leadership', 'object-top'),
+  P('/team/surya-shekhar-mishra.jpg', 'Mr. Surya Shekhar Mishra, Academic Director', 'Our Leadership', 'object-top'),
+  P('/team/rajkaran-singh.jpg', 'Mr. Rajkaran Singh, Principal', 'Our Leadership', 'object-top'),
+  P('/team/reetesh-kumar.jpg', 'Mr. Reetesh Kumar, Secretary', 'Our Leadership', 'object-top'),
+  P('/team/saurabh-kumar.jpg', 'Saurabh Kumar, School Manager', 'Our Leadership', 'object-top'),
+  P('/team/pappu-sah.jpg', 'Mr. Pappu Sah, Upper Division Clerk', 'Our Leadership', 'object-top'),
+  P('/school/admission-flyer.jpg', 'Admissions open', 'Admissions', 'object-top'),
 ]
-// Photos for both lists come from src/config/images.js (same order as the lists above).
+// Home page "Life at our school" photos come from src/config/images.js
 export const GALLERY = GALLERY_BASE.map((g, i) => ({ ...g, src: images.galleryHome[i] }))
-export const GALLERY_ITEMS = GALLERY_ITEMS_BASE.map((g, i) => ({ ...g, src: images.gallery[i] }))
 
 // General information shown on the Public Disclosure page. Replace "—" with the real details.
 export const SCHOOL_INFO = [

@@ -20,6 +20,15 @@ const PHONE = site.phone
 
 function Hero() {
   const [mounted, setMounted] = useState(false)
+  const [slide, setSlide] = useState(0)
+
+  // Background photos change every 5 seconds
+  useEffect(() => {
+    const n = images.heroSlides?.length || 0
+    if (n < 2) return
+    const id = setInterval(() => setSlide((s) => (s + 1) % n), 5000)
+    return () => clearInterval(id)
+  }, [])
 
   useEffect(() => {
     const t = setTimeout(() => setMounted(true), 50)
@@ -32,9 +41,16 @@ function Hero() {
   return (
     <section className="relative overflow-hidden bg-blue-950 text-white">
       {/* background photo (set in src/config/images.js) */}
-      {images.hero && (
-        <img src={images.hero} alt="" aria-hidden="true" className="pointer-events-none absolute inset-0 h-full w-full object-cover opacity-25" onError={(e) => (e.currentTarget.style.display = 'none')} />
-      )}
+      {(images.heroSlides?.length ? images.heroSlides : [images.hero]).filter(Boolean).map((src, i) => (
+        <img
+          key={src}
+          src={src}
+          alt=""
+          aria-hidden="true"
+          className={`pointer-events-none absolute inset-0 h-full w-full object-cover transition-opacity duration-[1500ms] ${i === slide ? 'opacity-30' : 'opacity-0'}`}
+          onError={(e) => (e.currentTarget.style.display = 'none')}
+        />
+      ))}
       <div className="pointer-events-none absolute inset-0 bg-gradient-to-r from-blue-950 via-blue-950/80 to-blue-950/40" />
       {/* decorative shapes */}
       <div className="pointer-events-none absolute -right-24 -top-24 h-96 w-96 rounded-full bg-amber-400/10" />
