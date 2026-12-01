@@ -6,6 +6,7 @@ import tailwindcss from '@tailwindcss/vite'
 //   local / own domain : leave empty  -> '/'
 //   GitHub Pages       : set by .github/workflows/deploy.yml to '/YOUR-REPO-NAME/'
 export default defineConfig({
-  base: process.env.BASE_PATH || '/',
+  // base: process.env.BASE_PATH || '/',
+  base:'/tmh-school-website/',
   plugins: [react(), tailwindcss()],
 })
